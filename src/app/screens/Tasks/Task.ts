@@ -1,5 +1,6 @@
 import { Sprite, Text, Texture } from "pixi.js";
 import { TasksScreen } from "./TasksScreen";
+import { FancyButton } from "@pixi/ui";
 
 export class Task extends Sprite  {
     private id: number;
@@ -12,8 +13,26 @@ export class Task extends Sprite  {
     private text: Text;
     private screen: TasksScreen;
     private moveSpeed: number = 0.1;
+    private TestButton: FancyButton;
+
+    
 
     constructor(task: string, parentId: number = 0, screen: TasksScreen, x: number = 0, y: number = 0){
+        const buttonAnimations = {
+          hover: {
+            props: {
+              scale: { x: 1.1, y: 1.1 },
+            },
+            duration: 100,
+          },
+          pressed: {
+            props: {
+              scale: { x: 0.9, y: 0.9 },
+            },
+            duration: 100,
+          },
+        };
+
         super({ texture: Texture.from("task.svg"), anchor: 0.5, scale: 0.5 });
         this.id = Math.floor(Math.random() * (100 - 1)) + 1; // update from zero when saving maybe?
         this.task = task;
@@ -33,6 +52,11 @@ export class Task extends Sprite  {
               fill: 0xffffff, // White color
               align: 'center'
           }
+        });
+        this.TestButton = new FancyButton({
+          defaultView: "icon-settings.png",
+          anchor: 0.25,
+          animations: buttonAnimations,
         });
         this.addChild(this.text);
         this.on('pointerenter', () => {
