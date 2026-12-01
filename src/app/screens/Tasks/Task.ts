@@ -53,12 +53,17 @@ export class Task extends Sprite  {
               align: 'center'
           }
         });
+        this.addChild(this.text);
         this.TestButton = new FancyButton({
           defaultView: "icon-settings.png",
-          anchor: 0.25,
+          anchor: 0.5,
           animations: buttonAnimations,
+          y: -0.85 * this.height
         });
-        this.addChild(this.text);
+        this.TestButton.onPress.connect(() => {
+            window.alert('button pressed');
+        });
+        this.addChild(this.TestButton);
         this.on('pointerenter', () => {
           this.scale.set(0.55);
         });
